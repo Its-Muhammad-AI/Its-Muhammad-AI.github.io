@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammed Yasser Alali</title>
+<meta name="description" content="Projects by Muhammed Yasser Alali, a final-year AI student who builds ESP32 devices and trains image models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='6' stroke-linecap='round'%3E%3Cpath stroke='%23e0261c' d='M4 26C4 0 16 0 16 16'/%3E%3Cpath stroke='%23f7b500' d='M16 16c0 16 12 16 12-10'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,700..900&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:18px/1.55 "Instrument Sans","Segoe UI",Arial,sans-serif;color:#14171b;background:#14171b;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#front{z-index:3}
+main{position:relative;z-index:1}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:5px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+h1,h2{font-family:Anybody,"Arial Black",Arial,sans-serif;font-weight:850;font-stretch:86%;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+p{max-width:46ch}
+
+nav{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;gap:4px 26px;padding:16px 5vw;font-weight:700;font-size:16px;color:var(--navink,#f3f3f0);transition:color .25s}
+nav a{text-decoration:none;padding:9px 0}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+
+.scene{position:relative;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100svh}
+.js .scene{background:none;min-height:100lvh}
+.stick{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:76px 5vw 32px}
+.js .stick{position:sticky;top:var(--pin,0px)}
+.copy{width:min(40vw,560px)}
+.right .copy{margin-left:auto}
+.scene h2{font-size:clamp(32px,min(4.7vw,8.6vh),80px);margin-bottom:22px}
+.copy p+p{margin-top:.8em}
+.name{font-weight:700}
+.copy .name{margin-bottom:14px}
+.meta{font-size:16px;margin-top:16px!important}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:14px}
+.go a{font-weight:700;padding:10px 0}
+.go .photo{font-size:15px;padding:0;text-decoration:none}
+.photo:hover{text-decoration:underline!important}
+.photo img{display:block;width:148px;height:92px;object-fit:cover;border-radius:8px;border:3px solid #fff;margin-bottom:6px;transition:transform .25s}
+.photo:hover img{transform:rotate(-3deg) scale(1.06)}
+
+#top h1{font-size:min(7.4vw,13.5vh);line-height:.9;letter-spacing:-.035em;margin-left:-.04em}
+#top h1 span{display:block}
+#top .copy{width:min(46vw,600px);margin-top:34px}
+#top .say{font-size:clamp(20px,1.9vw,27px);line-height:1.3;font-weight:600;max-width:30ch}
+
+.js .free .stick{position:relative;top:0}
+#about h2,#contact h2{margin-bottom:40px}
+.rows{width:100%}
+.rows div{display:grid;grid-template-columns:1fr 4fr;gap:4px 24px;padding:20px 0 24px;border-bottom:4px solid}
+.js .rows div{border-color:transparent}
+.rows dt{font-weight:700}
+.rows dd{margin:0}
+.mail{font-weight:700;font-size:clamp(19px,2.2vw,31px);overflow-wrap:anywhere;margin-top:26px}
+
+dialog{margin:auto;border:0;padding:0;background:none;max-width:min(94vw,1300px);color:#fff}
+dialog::backdrop{background:#08090bf2}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:auto;border-radius:8px}
+dialog.tall div{max-height:74vh;overflow:auto}dialog.tall img{width:min(92vw,1100px);max-height:none}
+dialog p{margin:14px auto 0;max-width:70ch}
+dialog button{font:inherit;font-weight:700;display:block;margin:14px 0 0 auto;padding:10px 20px;min-height:44px;border:0;border-radius:8px;background:#fff;color:#14171b;cursor:pointer}
+
+@media(max-width:820px){
+ body{font-size:16.5px;line-height:1.48}
+ nav{position:absolute;gap:0 18px;padding:8px 5vw;font-size:15px}
+ .stick{justify-content:flex-end;padding:calc(58px + 34svh) 5vw 28px}
+ .copy,#top .copy{width:100%}
+ .scene h2{font-size:clamp(29px,8.4vw,48px);margin-bottom:14px}
+ .copy .name{margin-bottom:8px}
+ .meta{margin-top:12px!important;font-size:15px}
+ .go{margin-top:12px;gap:10px 18px}
+ .photo img{width:104px;height:62px}
+ #top .stick{justify-content:flex-start;padding-top:92px}
+ #top h1{font-size:12.5vw}
+ #top .copy{margin-top:22px}
+ #about .stick{padding-top:96px}
+ .rows div{grid-template-columns:1fr;padding:14px 0 20px}
+}
+/* touch: one swipe, one page */
+@media(pointer:coarse){.js{scroll-snap-type:y mandatory}.js .scene{scroll-snap-align:start;scroll-snap-stop:always}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo img{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="back" aria-hidden="true"></canvas>
+<canvas id="front" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+<a href="#top">M. Y. Alali</a>
+<a href="#room">Projects</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+<main>
+
+<section class="scene" id="top" data-art="hero" style="--bg:#14171b;--ink:#f3f3f0"><div class="stick">
+<h1><span>Muhammed</span> <span>Yasser</span> <span>Alali</span></h1>
+<div class="copy">
+<p class="say">I build things with a lot of wires in them, and train models that look at pictures.</p>
+<p>I’m a final-year AI student in Egypt and I graduate in June 2027. I can take part-time remote work now and full-time work after that, ideally in Saudi Arabia.</p>
+</div>
+</div></section>
+
+<section class="scene right" id="room" data-art="room" style="--bg:#2b3222;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<p class="name">Smart hospital room</p>
+<h2>We built a room that calls the nurse.</h2>
+<p>It’s a foam-board model with real sensors. It watches the air, the noise, the bed and the patient. If something is wrong, the nurse’s screen says so.</p>
+<p>All the wiring is mine, and so is all the code on the ESP32.</p>
+<p class="meta">Team of 5, November 2026. C++, FreeRTOS, MQTT.</p>
+<div class="go">
+<a class="photo" href="images/room-front.jpg" data-cap="The model room. The small screen by the bed shows the patient’s readings."><img src="images/room-front.jpg" width="148" height="92" alt="">Inside the room</a>
+<a class="photo" href="images/room-back.jpg" data-cap="The other side of the same wall. One ESP32 reads the sensors and runs the lights, fan and screen."><img src="images/room-back.jpg" width="148" height="92" alt="">Behind the wall</a>
+<a href="https://github.com/Its-Muhammad-AI/smart-hospital-room">Room code on GitHub</a>
+</div>
+</div></div></section>
+
+<section class="scene" id="dashboard" data-art="screen" style="--bg:#0c0f13;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<p class="name">The nurse’s dashboard</p>
+<h2>A dead sensor can look healthy.</h2>
+<p>When a sensor stops sending, its last number just stays on the screen. A nurse could trust it. So the dashboard marks old readings as unavailable, and I wrote tests that check it does.</p>
+<p>I extended the team’s dashboard so a nurse can acknowledge alerts, clear a call and look back at earlier readings. The heart rate and oxygen values are only estimates. Nobody has tested them clinically.</p>
+<p class="meta">Same team and project. Node-RED, SQLite, JavaScript, Playwright.</p>
+<div class="go">
+<a class="photo" href="images/dashboard-full.jpg" data-cap="The dashboard during a nurse call, with simulated readings."><img src="images/dashboard-top.jpg" width="148" height="92" alt="">See the screen</a>
+<a href="https://github.com/Its-Muhammad-AI/smart-hospital-room">Dashboard code on GitHub</a>
+</div>
+</div></div></section>
+
+<section class="scene right" id="mri" data-art="brain" style="--bg:#38100f;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<p class="name">Brain tumor MRI classifier</p>
+<h2>It got 96.2%. I’d trust it a bit less.</h2>
+<p>The model sorts brain scans into three tumor types or no tumor. We trained it on top of EfficientNetB3, with a dataset of 7,023 images.</p>
+<p>That’s its accuracy on the test images. We also used those images to pick the best version, so the real number is probably lower. Meningioma was the hardest class, with an F1 of 0.93. The others got 0.97 to 0.99.</p>
+<p>I worked on the training code and the script that classifies a single scan.</p>
+<p class="meta">Team of 5, April to June 2026. Python, TensorFlow/Keras.</p>
+<div class="go"><a href="https://github.com/Its-Muhammad-AI/Brain-Tumor-MRI-Classification">Classifier code on GitHub</a></div>
+</div></div></section>
+
+<section class="scene" id="ecobot" data-art="robot" style="--bg:#33261a;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<p class="name">EcoBot</p>
+<h2>This robot needs two batteries.</h2>
+<p>It drives on four wheels and picks up waste with its arm. I steer it with a PS5 controller.</p>
+<p>Motors make electrical noise, and that can restart the ESP32. So the arm has a 7.4 V battery to itself. The wheels run on 11.1 V, and a converter gives the ESP32 a steady 5 V.</p>
+<p class="meta">Solo, September to December 2025. C++, ESP32, Bluetooth.</p>
+<div class="go"><a href="https://github.com/Its-Muhammad-AI/EcoBot-Bluetooth-Controlled-Robotic-Arm-Vehicle">EcoBot code on GitHub</a></div>
+</div></div></section>
+
+<section class="scene right" id="arven" data-art="arven" style="--bg:#12233a;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<p class="name">ARVEN, a nursing assistant robot</p>
+<h2>This one doesn’t exist yet.</h2>
+<p>It’s our graduation project, and I lead the team of 10. The plan is a robot that drives through hospital corridors, takes jobs from a web app and checks a patient’s wristband.</p>
+<p>Right now it’s all on paper. I’m planning the simulation, choosing the parts and learning ROS 2 as I go.</p>
+<p class="meta">Since October 2026.</p>
+</div></div></section>
+
+<section class="scene" id="more" data-art="pair" style="--bg:#23292f;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<h2>And two with no wires.</h2>
+<p><b>Image enhancement.</b> Takes a noisy, washed-out photo and cleans it in three steps: blur, local contrast, sharpen. Python and OpenCV, team of 4, 2026.</p>
+<div class="go"><a href="https://github.com/Its-Muhammad-AI/Image-Preprocessing-Enhancement-Pipeline">Image code on GitHub</a></div>
+<p style="margin-top:22px"><b>Gym management.</b> A Windows app that keeps track of a gym’s members, subscriptions and sessions. C# and SQL Server, team of 3, 2026.</p>
+<div class="go"><a href="https://github.com/Its-Muhammad-AI/Fitness-Gym-Management-System">Gym app code on GitHub</a></div>
+</div></div></section>
+
+<section class="scene free" id="about" data-art="rows" style="--bg:#d5d8da;--ink:#14171b"><div class="stick">
+<h2>What I know so far</h2>
+<dl class="rows">
+<div><dt>Degree</dt><dd>B.Sc. in Information Technology, AI major, Misr University for Science and Technology. Expected June 2027.</dd></div>
+<div><dt>AI</dt><dd>Python, TensorFlow/Keras, OpenCV, NumPy</dd></div>
+<div><dt>Devices</dt><dd>C++, ESP32, Arduino, FreeRTOS, MQTT, Node-RED</dd></div>
+<div><dt>Software</dt><dd>C#, SQL Server, SQLite, JavaScript, Git, Playwright, basic Linux</dd></div>
+<div><dt>Courses</dt><dd>AI Engineer (Deep Learning), ITC, 120 hours, 2026<br>Python Programming with Red Hat (AD141), 32 hours, 2026 (<a href="https://www.credly.com/badges/7724a5ea-3945-4769-ac00-b02742822777">Credly badge</a>)</dd></div>
+<div><dt>Languages</dt><dd>Arabic (native), English (B1, still studying), basic Turkish</dd></div>
+</dl>
+</div></section>
+
+<section class="scene free right" id="contact" data-art="at" style="--bg:#0c0f13;--ink:#f3f3f0"><div class="stick"><div class="copy">
+<h2>Write to me.</h2>
+<p>Email is the easiest way to reach me. I’m looking for part-time remote work now.</p>
+<p class="mail"><a href="mailto:mhomad111152@gmail.com">mhomad111152@gmail.com</a></p>
+<div class="go">
+<a href="https://www.linkedin.com/in/muhammad-yasser-alali-90b925335">LinkedIn</a>
+<a href="https://github.com/Its-Muhammad-AI">GitHub</a>
+<a href="Muhammed_Yasser_Alali_CV.pdf">CV (PDF)</a>
+</div>
+</div></div></section>
+</main>
+
+<dialog id="viewer" aria-label="Photo"><div tabindex="0"><img alt=""></div><p></p><button type="button">Close</button></dialog>
+
+<script>
+(function(){
+'use strict';
+/* photo viewer */
+var dlg=document.getElementById('viewer');
+document.querySelectorAll('.photo').forEach(function(b){b.addEventListener('click',function(e){
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+ var i=dlg.querySelector('img');i.src=b.href;i.alt=b.dataset.cap;dlg.querySelector('p').textContent=b.dataset.cap;dlg.classList.toggle('tall',/full/.test(b.href));dlg.showModal();dlg.querySelector('div').scrollTop=0;
+})});
+dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.tagName==='BUTTON')dlg.close()});
+
+var back=document.getElementById('back'),front=document.getElementById('front');
+var B=back.getContext('2d'),F=front.getContext('2d');
+if(!B||!F)return;
+document.documentElement.classList.add('js');
+
+/* six jumper wires. [edge, body, shine] */
+var COL=[['#7d0d0a','#e0261c','#ff8a78'],['#a06a00','#f7b500','#ffe48a'],['#4d5863','#a3afba','#e6edf3'],['#1d232a','#6f7c8a','#a9b5c1'],['#7a3205','#d9691a','#ffb27a'],['#83888e','#f4f4f1','#ffffff']];
+var N=240,K=6,TAU=Math.PI*2,calm=matchMedia('(prefers-reduced-motion:reduce)');
+var svgp=document.createElementNS('http://www.w3.org/2000/svg','path');
+function P(d){svgp.setAttribute('d',d);var L=svgp.getTotalLength(),o=[];for(var i=0;i<N;i++){var q=svgp.getPointAtLength(L*i/(N-1));o.push([q.x,q.y])}return o}
+function G(f){var o=[];for(var i=0;i<N;i++)o.push(f(i/(N-1)));return o}
+function spiral(cx,cy,r,turns,tail){return G(function(t){
+ if(t>.86)return [cx+(tail[0]-cx)*(t-.86)/.14,cy+(tail[1]-cy)*(t-.86)/.14];
+ var u=1-t/.86;return [cx+Math.cos(u*turns*TAU)*r*Math.pow(u,.6),cy+Math.sin(u*turns*TAU)*r*Math.pow(u,.6)]})}
+function fold(side){return G(function(t){var y=-290+580*t,w=250*Math.sqrt(1-Math.pow(y/345,2));
+ var x=38+(w-38)*(.5-.5*Math.cos(t*TAU*6.5));return [500+side*x,500+y+26*Math.sin(t*TAU*13)]})}
+
+/* each drawing is six paths, one per wire: red, yellow, green, blue, pink, white */
+var ART={
+ room:[
+  P('M330 640 C400 560 430 330 520 310 H610 L645 235 L690 385 L725 310 H890'),
+  P('M225 0 V110 C140 110 165 270 105 325 H345 C285 270 310 110 225 110'),
+  P('M700 455 V520 V455 H500 Q470 455 470 425 V165 Q470 135 500 135 H910 Q940 135 940 165 V425 Q940 455 910 455 H700'),
+  P('M70 900 V520 V740 H610 V900 V740 V660 H400'),
+  G(function(t){var u;if(t<.1)return [710+190*t/.1,900];if(t<.15)return [900-90*(t-.1)/.05,900];if(t<.25)return [810,900-110*(t-.15)/.1];if(t<.58){u=(t-.25)/.33*TAU+TAU/4;return [810+Math.cos(u)*110,680+Math.sin(u)*110]}if(t<.64)return [810,790-110*(t-.58)/.06];u=(t-.64)/.36*TAU;return [810+Math.sin(u)*82,680+Math.sin(u*2)*36]}),
+  P('M250 575 A55 55 0 1 1 140 575 A55 55 0 1 1 250 575 C300 660 380 610 440 640 C520 660 560 640 600 655')],
+ screen:[
+  P('M120 690 H190 L215 620 L255 750 L285 690 H350 L375 620 L415 750 L445 690 H880'),
+  P('M790 270 L890 450 H690 L790 270'),
+  P('M120 560 C160 480 200 480 240 560 S320 640 360 560 S440 480 480 560 S560 640 600 560 S680 480 720 560 S840 620 880 560'),
+  P('M250 440 H110 A140 140 0 0 1 390 440 H250 L330 345'),
+  P('M500 950 H330 H670 H500 V840 H70 Q40 840 40 810 V190 Q40 160 70 160 H930 Q960 160 960 190 V810 Q960 840 930 840 H500'),
+  P('M530 455 A95 95 0 1 1 531 455 L531 455').map(function(p){return p})],
+ brain:[
+  spiral(655,400,62,2.6,[655,400]),
+  P('M560 330 V300 H600 M600 300 H560 V500 H750 V300 H560'),
+  fold(-1),fold(1),
+  G(function(t){var a=t*TAU-Math.PI/2,k=1+.035*Math.sin(a*16);return [500+Math.cos(a)*318*k,500+Math.sin(a)*388*k]}),
+  G(function(t){var a=t*TAU+Math.PI/2;return [500+Math.cos(a)*390,500+Math.sin(a)*462]})],
+ robot:[
+  P('M760 640 V600 H640 V640 V600 H700 L770 400 L540 190 L400 350'),
+  P('M435 810 A105 105 0 1 1 225 810 A105 105 0 1 1 435 810 H225 H330 V705 V915 V810'),P('M805 810 A105 105 0 1 1 595 810 A105 105 0 1 1 805 810 H595 H700 V705 V915 V810'),
+  P('M500 640 H810 Q850 640 850 680 V730 Q850 770 810 770 H220 Q180 770 180 730 V680 Q180 640 220 640 H500'),
+  P('M345 490 V440 L300 400 V350 H500 V400 L455 440 V490'),
+  P('M400 480 H435 L425 600 H375 L365 480 H400')],
+ arven:[
+  P('M470 440 H530 V500 H590 V560 H530 V620 H470 V560 H410 V500 H470 V440'),
+  P('M430 215 A22 22 0 1 1 431 215 C450 290 550 290 570 215 A22 22 0 1 1 571 215'),
+  P('M328 400 C230 410 200 480 205 570 H100 V440 H205 V570'),
+  P('M500 730 H740 Q780 730 780 770 V830 H730 A50 50 0 1 1 630 830 H370 A50 50 0 1 1 270 830 H220 V770 Q220 730 260 730 H500'),
+  P('M500 100 H610 Q680 100 680 170 V250 Q680 320 610 320 H390 Q320 320 320 250 V170 Q320 100 390 100 H500 V40'),
+  P('M500 350 H630 Q670 350 670 390 L710 730 H290 L330 390 Q330 350 370 350 H500')],
+ pair:[
+  P('M200 760 V680 V840 V760 H270 V640 V880 V760 H730 V640 V880 V760 H800 V680 V840 V760'),
+  spiral(660,215,60,2.2,[660,215]),
+  P('M190 460 L370 230 L510 400 L590 320 L760 460 H190'),
+  P('M480 90 H820 Q850 90 850 120 V490 Q850 520 820 520 H130 Q100 520 100 490 V120 Q100 90 130 90 H480'),
+  P('M310 650 V600 H350 V920 H310 V650'),
+  P('M690 650 V600 H650 V920 H690 V650')]
+};
+var AT=P('M640 340 V480 A140 140 0 1 1 640 479 V540 A95 95 0 0 0 830 540 V480 A330 330 0 1 0 690 750');
+var HERO=P('M1090 190 C1010 190 980 400 850 420 C690 440 680 230 810 240 C960 260 900 560 780 600 C640 650 660 860 840 1090');
+var HEROM=P('M1100 770 C760 660 90 700 170 850 C250 990 720 960 660 840 C600 740 400 850 480 1090');
+
+var W,H,D,small,secs,rows,cur=[],off=[],vel=[],grown=0,ptr={x:-1e4,y:-1e4,px:0,py:0,v:0},shock=null;
+for(var k=0;k<K;k++){cur.push(new Float32Array(N*2));off.push(new Float32Array(N*2));vel.push(new Float32Array(N*2))}
+function cl(x){return x<0?0:x>1?1:x}
+function sm(x){x=cl(x);return x*x*(3-2*x)}
+
+function ribbon(c,sx,sy,ox,oy,gap,fan){var out=[];for(var k=0;k<K;k++){var a=new Float32Array(N*2);for(var i=0;i<N;i++){
+  var p=c[i],q=c[Math.max(0,i-2)],r=c[Math.min(N-1,i+2)],dx=(r[0]-q[0])*sx,dy=(r[1]-q[1])*sy,l=Math.hypot(dx,dy)||1;
+  var g=gap*(k-2.5)*(1+(fan?1.5*Math.pow(cl((i/N-.72)/.28),2):0));
+  a[i*2]=ox+p[0]*sx-dy/l*g;a[i*2+1]=oy+p[1]*sy+dx/l*g}out.push(a)}return out}
+
+function layout(){
+ W=document.documentElement.clientWidth;H=back.clientHeight||innerHeight;D=Math.min(devicePixelRatio||1,cap);small=W<=820;
+ [back,front].forEach(function(c){c.width=Math.round(W*D);c.height=Math.round(H*D)});
+ var y0=scrollY;
+ document.querySelectorAll('.stick').forEach(function(e){e.style.setProperty('--pin',Math.min(0,H-e.offsetHeight)+'px')});
+ dirty=true;secs=[].map.call(document.querySelectorAll('.scene'),function(el){
+  var art=el.dataset.art,right=el.classList.contains('right'),cs=el.style;
+  var s={el:el,top:el.getBoundingClientRect().top+y0,bg:cs.getPropertyValue('--bg'),ink:cs.getPropertyValue('--ink'),art:art,ghost:art==='arven'?1:0,copy:el.querySelector('.stick')};s.over=Math.max(0,s.copy.offsetHeight-H);
+  var S=small?Math.min(W*.86,H*.33):Math.min(W*.47,H*.8),cx=small?W/2:(right?W*.27:W*.73),cy=H*.53,c=el.querySelector('.copy');
+  if(small){var avail=c?H-c.offsetHeight-28-78:0;S=Math.min(W*.86,H*.6,Math.max(H*.33,avail));cy=58+Math.max(S,avail)/2}
+  s.S=S;s.x0=cx-S/2;s.y0=cy-S/2;
+  s.w=Math.max(small?6.5:9,S*.021);
+  if(art==='hero'){s.w=small?9:Math.min(20,W*.0145);s.pts=ribbon(small?HEROM:HERO,W/1000,H/1000,0,0,s.w*1.12,1)}
+  else if(art==='at'){s.w=S*.0145;s.pts=ribbon(AT,S/1000,S/1000,cx-S/2,cy-S/2,s.w*1.08)}
+  else if(art==='rows'){s.w=small?6:8;s.pts=null}
+  else s.pts=ART[art].map(function(p){var a=new Float32Array(N*2);for(var i=0;i<N;i++){a[i*2]=cx+(p[i][0]-500)*S/1000;a[i*2+1]=cy+(p[i][1]-500)*S/1000}return a});
+  return s});
+ rows=[].map.call(document.querySelectorAll('.rows div'),function(el){var r=el.getBoundingClientRect();return {y:r.bottom+y0-4,l:r.left,r:r.right}});
+}
+/* small movements once a drawing has formed; x,y are in the 0-1000 box */
+function spin(o,cx,cy,a){var x=o[0]-cx,y=o[1]-cy,c=Math.cos(a),s=Math.sin(a);o[0]=cx+x*c-y*s;o[1]=cy+x*s+y*c}
+function act(art,k,i,e,o){
+ if(art==='room'){if(k===1&&i>N*.1){var b=(e/1000)%3;spin(o,225,60,Math.sin(b*11)*.24*Math.exp(-b*1.7)*Math.min(1,e/300))}
+  if(k===4&&i>=N*.645)spin(o,810,680,e*.007)}
+ else if(art==='screen'){if(k===2)o[1]=560+60*Math.sin((o[0]-120)/240*TAU-e*.003)}
+ else if(art==='brain'){if(k===0)spin(o,655,400,-e*.0012);if(k===1){var z=1+.07*Math.sin(e*.004);o[0]=655+(o[0]-655)*z;o[1]=400+(o[1]-400)*z}}
+ else if(art==='robot'){if(k===1)spin(o,330,810,-e*.0016);if(k===2)spin(o,700,810,-e*.0016);
+  if(k===4){var g=Math.max(0,(o[1]-370)/120)*(.5-.5*Math.cos(e*.0028));o[0]+=(o[0]>400?1:-1)*g*38}}}
+function target(s,k,i,sy,o,e){if(e>0&&s.pts&&ART[s.art]){o[0]=(s.pts[k][i*2]-s.x0)*1000/s.S;o[1]=(s.pts[k][i*2+1]-s.y0)*1000/s.S;act(s.art,k,i,e,o);o[0]=s.x0+o[0]*s.S/1000;o[1]=s.y0+o[1]*s.S/1000-Math.min(s.over,Math.max(0,sy-s.top));return}
+ if(s.pts){o[0]=s.pts[k][i*2];o[1]=s.pts[k][i*2+1]-Math.min(s.over,Math.max(0,sy-s.top))}else{var r=rows[k],t=i/(N-1);o[0]=r.l+16+(r.r-r.l-32)*t;o[1]=r.y-sy+Math.sin(t*TAU*1.5+k)*2}}
+
+function trace(c,a,n){c.beginPath();c.moveTo(a[0],a[1]);for(var i=1;i<n-1;i++)c.quadraticCurveTo(a[i*2],a[i*2+1],(a[i*2]+a[i*2+2])/2,(a[i*2+1]+a[i*2+3])/2);c.lineTo(a[n*2-2],a[n*2-1])}
+function plug(c,a,i,j,w){var x=a[i*2],y=a[i*2+1];c.save();c.translate(x,y);c.rotate(Math.atan2(y-a[j*2+1],x-a[j*2]));
+ c.fillStyle='#d5d9dc';c.fillRect(w*1.6,-w*.14,w*.95,w*.28);c.fillStyle='#0a0b0d';c.beginPath();c.roundRect(-w*.5,-w*.66,w*2.3,w*1.32,w*.2);c.fill();
+ c.fillStyle='#5a5f66';c.fillRect(-w*.2,-w*.42,w*1.6,w*.2);c.restore()}
+function wire(c,k,w,ghost,time,part,pulse){
+ var a=cur[k],n=Math.max(3,Math.round(N*cl(grown*1.25-k*.05)*part)),q=COL[k];
+ c.lineCap='round';c.lineJoin='round';
+ if(ghost<1){c.globalAlpha=1-ghost;
+  c.save();c.translate(w*.35,w*.75);trace(c,a,n);c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=w*1.05;c.stroke();c.restore();
+  trace(c,a,n);c.strokeStyle='#0a0b0d';c.lineWidth=w*1.24;c.stroke();
+  c.strokeStyle=q[0];c.lineWidth=w;c.stroke();
+  c.strokeStyle=q[1];c.lineWidth=w*.74;c.stroke();
+  c.save();c.translate(-w*.1,-w*.17);trace(c,a,n);c.strokeStyle=q[2];c.lineWidth=w*.17;c.stroke();c.restore();
+  if(pulse>=0){var j=Math.round(pulse*(n-1)),h=Math.max(0,j-16);if(j-h>3){trace(c,a.subarray(h*2),j-h);c.strokeStyle='#fff';c.lineWidth=w*.5;c.stroke()}}
+  plug(c,a,0,3,w);plug(c,a,n-1,Math.max(0,n-4),w)}
+ if(ghost>0){c.globalAlpha=ghost;trace(c,a,n);c.strokeStyle='#fff';c.lineWidth=Math.max(2,w*.24);c.setLineDash([w*1.1,w*.95]);c.lineDashOffset=calm.matches?0:-time*.012;c.stroke();c.setLineDash([])}
+ c.globalAlpha=1}
+
+/* the wires are springs. Long frames are cut into short steps, or a slow computer makes them fly apart. */
+var push=new Float32Array(N*2),LIM=150;
+function spring(o,v,dt){var n=Math.ceil(dt/.7),h=dt/n,damp=Math.pow(.86,h),M=N*2,s,i,a,b,q;
+ for(s=0;s<n;s++)for(i=0;i<M;i++){a=i>1?i-2:i;b=i<M-2?i+2:i;
+  q=(v[i]+(push[i]-o[i]*.045+((o[a]+o[b])/2-o[i])*.35)*h)*damp;v[i]=q<-40?-40:q>40?40:q||0;
+  q=o[i]+v[i]*h;o[i]=q<-LIM?-LIM:q>LIM?LIM:q||0}}
+var cap=2,slow=0,seen=0;
+var last=0,t0=0,tick=0,held=null,since=0,lastSy=-1,dirty=true,navink='',frontUsed=true;
+function sparks(c,e){for(var k=0;k<K;k++){var q=(e-k*70)/300;if(q<=0||q>=1)continue;var a=cur[k],x=a[N*2-2],y=a[N*2-1];c.strokeStyle='#ffd76a';c.globalAlpha=1-q;c.lineWidth=2;c.beginPath();
+ for(var j=0;j<7;j++){var g=j*.9+k,r1=8+q*22,r2=r1+10*(1-q)+3;c.moveTo(x+Math.cos(g)*r1,y+Math.sin(g)*r1);c.lineTo(x+Math.cos(g)*r2,y+Math.sin(g)*r2)}c.stroke();c.globalAlpha=1}}
+function frame(now){
+ if(!t0)t0=now;var gap=now-last,dt=Math.min(40,gap||16)/16.7;last=now;
+ /* if this computer can't keep up, draw the wires with fewer pixels */
+ if(gap<250&&now-t0>800){seen++;if(gap>24)slow++;if(seen===50){if(slow>25&&D>.75){cap=Math.max(.75,D*.75);layout()}seen=slow=0}}
+ var still=calm.matches,sy=scrollY;
+ tick=requestAnimationFrame(frame);
+ if(still&&sy===lastSy&&!dirty)return;lastSy=sy;dirty=false;
+ grown=still?1:1-Math.pow(1-cl((now-t0)/1900),3);
+ var i,k,s,a=0;for(i=0;i<secs.length;i++)if(secs[i].top-sy<H)a=i;   /* newest section on screen */
+ var next=secs[a],prev=secs[Math.max(0,a-1)],p=a?cl((H-(next.top-sy))/H):1;
+ /* pages: each colour rises over the one before it, with a curved lip */
+ B.setTransform(D,0,0,D,0,0);B.fillStyle=prev.bg;B.fillRect(0,0,W,H);
+ if(p>0){var ed=H*(1-p),lip=still?0:Math.sin(p*Math.PI)*H*.11;B.fillStyle=next.bg;B.beginPath();B.moveTo(0,ed+lip*.5);B.quadraticCurveTo(W/2,ed-lip*1.5,W,ed+lip*.5);B.lineTo(W,H);B.lineTo(0,H);B.fill()}
+ F.setTransform(D,0,0,D,0,0);if(frontUsed)F.clearRect(0,0,W,H);
+ var ink=p>.94?next.ink:prev.ink;if(ink!==navink)document.documentElement.style.setProperty('--navink',navink=ink);
+ if(p<.9)held=null;else if(held!==next){held=next;since=now}
+ var e=held&&!still?now-since:0;
+ /* leaving text fades, arriving text settles */
+ secs.forEach(function(x,j){var o=1,y=0;if(!still){if(j===a-1)o=x.art==='rows'?1-cl((p-.45)*2.2):1-cl(p*2.2);else if(j===a&&a&&x.art!=='rows'){o=cl((p-.25)/.4);y=(1-sm((p-.3)/.7))*70}}
+  if(x.o!==o||x.y!==y){x.y=y;x.copy.style.opacity=o;x.copy.style.transform=y?'translateY('+y+'px)':'';x.o=o}});
+
+ var A=[0,0],C=[0,0],w=0,g=0;
+ var m0=still?(p>.5?1:0):cl((p-.12)/.8);
+ w=prev.w+(next.w-prev.w)*sm(m0);g=prev.ghost+(next.ghost-prev.ghost)*sm(m0*1.6-(next.ghost?.6:0));
+ for(k=0;k<K;k++){
+  var mr=m0*1.45-k*.09,m=still?m0:sm(mr)+.05*Math.sin(Math.PI*cl((mr-.78)/.22)),loose=still?0:Math.sin(sm(mr)*Math.PI)*Math.min(W,H)*.1,o=off[k],v=vel[k],c=cur[k];
+  for(i=0;i<N;i++){
+   target(prev,k,i,sy,A,0);target(next,k,i,sy,C,e);
+   var u=i/N,x=A[0]+(C[0]-A[0])*m+Math.sin(u*9+k*1.7+now*.0006)*loose,y=A[1]+(C[1]-A[1])*m+Math.cos(u*7+k*2.3)*loose;
+   if(!still){
+    x+=Math.sin(now*.0011+u*8+k)*w*.13;y+=Math.cos(now*.0009+u*7+k*2)*w*.16;
+    var X=i*2,Y=X+1,fx=0,fy=0,dx=x+o[X]-ptr.x,dy=y+o[Y]-ptr.y,d=dx*dx+dy*dy,R=small?70:115;
+    if(d<R*R){d=Math.sqrt(d)||1;var f=(1-d/R)*3.4;fx+=dx/d*f;fy+=dy/d*f}
+    if(shock){var sx=x-shock.x,sY=y-shock.y,sd=Math.hypot(sx,sY)||1,z=Math.abs(sd-shock.r);if(z<70){var q=(1-z/70)*3.2;fx+=sx/sd*q;fy+=sY/sd*q}}
+    push[X]=fx;push[Y]=fy}
+   c[i*2]=x;c[i*2+1]=y}
+  if(!still){spring(o,v,dt);for(i=0;i<N*2;i++)c[i]+=o[i]}
+ }
+ if(shock){shock.r+=17*dt;if(shock.r>Math.hypot(W,H))shock=null}
+ var over=next.art==='hero'||(prev.art==='hero'&&p<.3&&a===1);
+ frontUsed=over;
+ var draft=next.art==='arven'&&!still&&held===next,pulse=e&&(next.art==='room'||next.art==='screen')?(e/3000)%1*1.15:-1;
+ if(still&&p>.02&&p<.98)return;
+ for(k=K-1;k>=0;k--){var gk=g,part=1;
+  if(next.art==='arven'&&held===next){var order=[5,2,4,3,1,0][k];if(draft)part=sm((e-150-order*480)/900);if(k===0)gk=still?0:g*(1-sm((e-3600)/700));if(part<=0)continue}
+  wire(over&&(k<2)?F:B,k,w,gk,now,part,k===0&&pulse<=1?pulse:-1)}
+ if(e&&e<900&&g<.5)sparks(B,e)}
+
+addEventListener('pointermove',function(e){ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
+document.addEventListener('pointerleave',function(){ptr.x=-1e4});
+addEventListener('pointerup',function(e){if(e.pointerType==='touch')ptr.x=-1e4});
+addEventListener('pointercancel',function(){ptr.x=-1e4});
+addEventListener('click',function(e){if(!e.target.closest('a,button,dialog'))shock={x:e.clientX,y:e.clientY,r:0}});
+layout();
+var lw=innerWidth,to;new ResizeObserver(function(){clearTimeout(to);to=setTimeout(layout,60)}).observe(document.body);
+addEventListener('resize',layout);
+/* keyboard users: bring a half-faded page fully into view */
+document.addEventListener('focusin',function(ev){var x=ev.target.closest('.scene');if(!x||!ev.target.matches(':focus-visible'))return;
+ setTimeout(function(){secs.forEach(function(q){if(q.el===x&&q.o<1)scrollTo({top:q.top+2,behavior:'instant'})})},90)});
+/* mouse, touchpad and keys: one scroll, one page. A page taller than the window scrolls normally first. */
+var ride=0,coarse=matchMedia('(pointer:coarse)'),lastW=0,lastD=0,ended=0,idle;
+function spot(){var y=scrollY,i=0;secs.forEach(function(s,j){if(s.top<=y+2)i=j});var s=secs[i];
+ return {i:i,y:y,top:s.top,end:Math.max(s.top,(i<secs.length-1?secs[i+1].top:document.documentElement.scrollHeight)-H)}}
+function glide(to){cancelAnimationFrame(ride);var a=scrollY,b=performance.now(),T=calm.matches?1:780;if(Math.abs(to-a)<1){ride=0;return}
+ ride=requestAnimationFrame(function go(n){var q=cl((n-b)/T);scrollTo({top:a+(to-a)*(1-Math.pow(1-q,2.6)),behavior:'instant'});
+  if(q<1)ride=requestAnimationFrame(go);else{ride=0;ended=n}})}
+/* returns true when it has taken over the scroll */
+function turn(dir,d){var s=spot();
+ if(dir>0){if(s.y+d<=s.end)return false;if(s.y<s.end-2)glide(s.end);else if(s.i<secs.length-1)glide(secs[s.i+1].top);return true}
+ if(s.y-d>=s.top&&s.y<=s.end+2)return false;
+ if(s.y>s.end+2)glide(s.end);else if(s.y>s.top+2)glide(s.top);else if(s.i)glide(Math.max(secs[s.i-1].top,s.top-H));return true}
+addEventListener('wheel',function(e){
+ if(e.ctrlKey||dlg.open||coarse.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ var n=performance.now(),d=Math.abs(e.deltaY)*(e.deltaMode===1?33:e.deltaMode===2?H:1),gap=n-lastW,was=lastD;lastW=n;lastD=d;if(!d)return;
+ if(ride){e.preventDefault();return}
+ /* the tail of a touchpad flick must not turn a second page */
+ if(n-ended<900&&gap<130&&!(d>was*1.4&&d>12)&&!(d>=100&&d===was&&n-ended>120)){e.preventDefault();return}
+ if(turn(e.deltaY>0?1:-1,d))e.preventDefault()},{passive:false});
+addEventListener('keydown',function(e){
+ if(dlg.open||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+ var k=e.key,dir=k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)?1:k==='ArrowUp'||k==='PageUp'||k===' '?-1:0;if(!dir)return;
+ if(ride){e.preventDefault();return}
+ if(turn(dir,k.indexOf('Arrow')===0?60:H*.85))e.preventDefault()});
+/* a dragged scrollbar or a touch screen can stop between two pages: finish the move */
+addEventListener('scroll',function(){clearTimeout(idle);if(ride||coarse.matches)return;idle=setTimeout(function(){if(ride||dlg.open)return;var s=spot();
+ if(s.y>s.end+2&&s.i<secs.length-1){var nx=secs[s.i+1].top;glide(s.y-s.end>(nx-s.end)/2?nx:s.end)}},260)},{passive:true});
+if(document.fonts)document.fonts.ready.then(layout);
+tick=requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
